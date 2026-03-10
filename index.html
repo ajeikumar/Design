@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design</title>
+  <style>
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --border: #2a2a3a;
+      --accent: #7c5cfc;
+      --accent2: #fc5c7d;
+      --text: #e8e8f0;
+      --muted: #9090a8;
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(15, 15, 19, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 20%, rgba(124, 92, 252, 0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 70%, rgba(252, 92, 125, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 700px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(124, 92, 252, 0.15);
+      border: 1px solid rgba(124, 92, 252, 0.4);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.75rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(124, 92, 252, 0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 6px 28px rgba(124, 92, 252, 0.55); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Section */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .section-header p { color: var(--muted); max-width: 480px; margin: 0 auto; }
+
+    /* Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 92, 252, 0.5);
+      box-shadow: 0 8px 32px rgba(124, 92, 252, 0.12);
+    }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .icon-purple { background: rgba(124, 92, 252, 0.15); }
+    .icon-pink   { background: rgba(252, 92, 125, 0.15); }
+    .icon-blue   { background: rgba(92, 182, 252, 0.15); }
+
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .card p  { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* Works */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+    }
+    .work-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+
+    .work-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .work-info { background: var(--surface); padding: 1.25rem; }
+    .work-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .work-info span {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: rgba(124, 92, 252, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      padding: 3rem 2rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+    /* Contact */
+    .contact-box {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .contact-box h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .contact-box p { color: var(--muted); margin-bottom: 1.75rem; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#" class="nav-logo">Design.</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">✦ Creative Studio</div>
+      <h1>
+        Where ideas become<br />
+        <span class="gradient-text">great design</span>
+      </h1>
+      <p class="hero-subtitle">
+        We craft beautiful, purposeful digital experiences — from brand identity
+        and UI/UX to web &amp; motion design.
+      </p>
+      <div class="btn-group">
+        <a href="#work" class="btn btn-primary">View Our Work ↓</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-number">120+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">48</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">5★</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">4yr</div>
+      <div class="stat-label">Experience</div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-header">
+      <h2>What We <span class="gradient-text">Do</span></h2>
+      <p>End-to-end design solutions tailored to your goals and audience.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon icon-purple">🎨</div>
+        <h3>Brand Identity</h3>
+        <p>Logo design, color systems, typography, and brand guidelines that make you instantly recognizable.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-pink">📱</div>
+        <h3>UI / UX Design</h3>
+        <p>Research-driven interfaces and intuitive user flows for web and mobile applications.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">🌐</div>
+        <h3>Web Design</h3>
+        <p>Pixel-perfect, responsive websites built with modern front-end standards and best practices.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-purple">✏️</div>
+        <h3>Illustration</h3>
+        <p>Custom illustrations and icon sets that bring personality and clarity to your product.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-pink">▶️</div>
+        <h3>Motion Design</h3>
+        <p>Engaging animations, micro-interactions, and video graphics that make interfaces come alive.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">📐</div>
+        <h3>Design Systems</h3>
+        <p>Scalable component libraries and design tokens that keep large products consistent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work">
+    <div class="section-header">
+      <h2>Recent <span class="gradient-text">Work</span></h2>
+      <p>A glimpse of projects we're proud of.</p>
+    </div>
+    <div class="works-grid">
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#7c5cfc,#fc5c7d);">🛍️</div>
+        <div class="work-info">
+          <h3>Bloom — E-commerce Rebrand</h3>
+          <span>Brand Identity</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#5cb6fc,#7c5cfc);">📊</div>
+        <div class="work-info">
+          <h3>DataPulse — Dashboard UI</h3>
+          <span>UI / UX</span>
+        </div>
+      </div>
+      <div class="work-card">
+        <div class="work-thumb" style="background: linear-gradient(135deg,#fc5c7d,#fcb55c);">🏠</div>
+        <div class="work-info">
+          <h3>NestFind — Property App</h3>
+          <span>Mobile Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Let's <span class="gradient-text">Work Together</span></h2>
+      <p>Have a project in mind? Reach out and let's build something remarkable.</p>
+      <a href="mailto:hello@design.studio" class="btn btn-primary">✉️ Say Hello</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Design Studio. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
