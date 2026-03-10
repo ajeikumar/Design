@@ -1,0 +1,724 @@
+/* ============================================================
+   style.css — IEC Cable Size Calculator
+   ============================================================ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue-900: #0a1628;
+  --blue-800: #112240;
+  --blue-700: #1a3460;
+  --blue-600: #1e4080;
+  --blue-500: #1565C0;
+  --blue-400: #1976D2;
+  --blue-300: #42A5F5;
+  --blue-100: #E3F2FD;
+  --green-600: #2e7d32;
+  --green-100: #E8F5E9;
+  --amber-600: #F57F17;
+  --amber-100: #FFF8E1;
+  --red-600: #c62828;
+  --red-100: #FFEBEE;
+  --gold:     #F9A825;
+  --white:    #ffffff;
+  --gray-50:  #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #eeeeee;
+  --gray-300: #e0e0e0;
+  --gray-500: #9e9e9e;
+  --gray-700: #616161;
+  --gray-900: #212121;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.15);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,.18);
+  --radius:   8px;
+  --radius-lg: 12px;
+  --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--gray-900);
+  background: var(--gray-100);
+  min-height: 100vh;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg, var(--blue-900) 0%, var(--blue-700) 100%);
+  color: var(--white);
+  padding: 0 24px;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.header-logo {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.header-titles h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.header-titles p {
+  font-size: 0.78rem;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.header-badge {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge {
+  background: rgba(255,255,255,.15);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+/* ── Navigation ───────────────────────────────────────────── */
+.site-nav {
+  background: var(--blue-800);
+  border-bottom: 2px solid var(--blue-600);
+  overflow-x: auto;
+}
+
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+}
+
+.nav-tab {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.7);
+  padding: 14px 22px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color .2s, border-color .2s, background .2s;
+  white-space: nowrap;
+  font-family: var(--font);
+}
+
+.nav-tab:hover {
+  color: var(--white);
+  background: rgba(255,255,255,.07);
+}
+
+.nav-tab.active {
+  color: var(--white);
+  border-bottom-color: var(--gold);
+  background: rgba(255,255,255,.1);
+}
+
+/* ── Main Content ─────────────────────────────────────────── */
+.site-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.card-header {
+  background: linear-gradient(90deg, var(--blue-800) 0%, var(--blue-600) 100%);
+  color: var(--white);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header .step-num {
+  background: rgba(255,255,255,.2);
+  border-radius: 50%;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.card-header p {
+  font-size: 0.78rem;
+  opacity: .8;
+  margin: 0;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* ── Form Grid ────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full-width { grid-column: 1 / -1; }
+
+label {
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  letter-spacing: .2px;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-top: 2px;
+}
+
+input[type="number"],
+input[type="text"],
+select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--gray-900);
+  transition: border-color .2s, box-shadow .2s;
+  width: 100%;
+}
+
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--blue-400);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, .12);
+}
+
+/* Radio group */
+.radio-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--gray-900);
+}
+
+.radio-group input[type="radio"] { width: auto; accent-color: var(--blue-400); }
+
+/* Checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.checkbox-group input[type="checkbox"] { width: auto; accent-color: var(--blue-400); }
+.checkbox-group label { font-weight: 500; cursor: pointer; }
+
+/* ── Section divider ──────────────────────────────────────── */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--gray-200);
+  margin: 20px 0 16px;
+}
+
+/* ── Voltage hint ─────────────────────────────────────────── */
+.voltage-hint {
+  font-size: 0.78rem;
+  color: var(--blue-500);
+  margin-top: 4px;
+}
+
+/* ── Hidden ───────────────────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Calculate button ─────────────────────────────────────── */
+.calc-btn-row {
+  text-align: center;
+  padding: 24px 0 10px;
+}
+
+.btn-calculate {
+  background: linear-gradient(135deg, var(--blue-500) 0%, var(--blue-700) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 40px;
+  padding: 14px 48px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: .4px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(21, 101, 192, .35);
+  transition: transform .15s, box-shadow .15s;
+  font-family: var(--font);
+}
+
+.btn-calculate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(21, 101, 192, .5);
+}
+
+.btn-calculate:active { transform: translateY(0); }
+
+/* ── Error panel ──────────────────────────────────────────── */
+.error-panel {
+  background: var(--red-100);
+  border: 1.5px solid var(--red-600);
+  border-radius: var(--radius);
+  color: var(--red-600);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ── Results Panel ────────────────────────────────────────── */
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.results-header h2 {
+  color: var(--blue-800);
+  font-size: 1.3rem;
+}
+
+.btn-print {
+  background: var(--green-600);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  padding: 9px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background .2s;
+}
+
+.btn-print:hover { background: #1b5e20; }
+
+/* Summary cards row */
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.res-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px;
+  border: 1.5px solid var(--gray-200);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  transition: transform .2s;
+}
+
+.res-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.res-card--primary {
+  border-color: var(--blue-400);
+  background: var(--blue-100);
+}
+
+.res-card--warn {
+  border-color: var(--amber-600);
+  background: var(--amber-100);
+}
+
+.res-card--price {
+  border-color: var(--gold);
+  background: #fffde7;
+}
+
+.res-card__icon { font-size: 1.6rem; margin-bottom: 6px; }
+
+.res-card__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gray-700);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 4px;
+}
+
+.res-card__value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--blue-800);
+  line-height: 1.1;
+}
+
+.res-card--primary .res-card__value { color: var(--blue-700); }
+.res-card--warn .res-card__value { color: var(--amber-600); }
+.res-card--price .res-card__value { color: var(--green-600); }
+
+.res-card__sub {
+  font-size: 0.76rem;
+  color: var(--gray-700);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
+/* ── Calculation report table ─────────────────────────────── */
+.report-scroll { overflow-x: auto; }
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.report-table th {
+  background: var(--blue-800);
+  color: var(--white);
+  padding: 10px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.report-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--gray-200);
+  vertical-align: top;
+}
+
+.report-table tr:nth-child(even) td { background: var(--gray-50); }
+.report-table tr:hover td { background: var(--blue-100); }
+
+.step-no {
+  font-weight: 700;
+  color: var(--blue-600);
+  white-space: nowrap;
+}
+
+.value-cell { font-weight: 600; color: var(--blue-800); white-space: nowrap; }
+
+.formula-cell pre {
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  color: var(--gray-700);
+  background: var(--gray-100);
+  padding: 6px 8px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+  min-width: 220px;
+}
+
+.note-cell { color: var(--gray-700); max-width: 280px; }
+
+/* ── Cable Specification table ────────────────────────────── */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+}
+
+.spec-table th, .spec-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--gray-200);
+  text-align: left;
+}
+
+.spec-table th {
+  background: var(--gray-100);
+  font-weight: 600;
+  color: var(--gray-700);
+  width: 40%;
+}
+
+.spec-table td { color: var(--gray-900); }
+
+/* ── Price section ────────────────────────────────────────── */
+.price-note {
+  background: var(--amber-100);
+  border-left: 4px solid var(--amber-600);
+  padding: 10px 14px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.83rem;
+  margin-bottom: 16px;
+  color: #5d4037;
+}
+
+.mfr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mfr-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+}
+
+.mfr-card strong { color: var(--blue-700); font-size: 0.88rem; }
+.mfr-range { color: var(--blue-500); font-weight: 600; }
+.mfr-spec { color: var(--gray-700); }
+
+/* ── Documentation ────────────────────────────────────────── */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.doc-nav {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--gray-200);
+  padding: 12px 0;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 100px;
+}
+
+.doc-nav a {
+  display: block;
+  padding: 9px 18px;
+  color: var(--gray-700);
+  text-decoration: none;
+  font-size: 0.87rem;
+  border-left: 3px solid transparent;
+  transition: background .15s, border-color .15s;
+}
+
+.doc-nav a:hover, .doc-nav a.active {
+  background: var(--blue-100);
+  border-left-color: var(--blue-400);
+  color: var(--blue-700);
+}
+
+.doc-content section {
+  margin-bottom: 28px;
+}
+
+.doc-content h2 {
+  color: var(--blue-800);
+  font-size: 1.2rem;
+  border-bottom: 2px solid var(--blue-100);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.doc-content h3 {
+  color: var(--blue-700);
+  font-size: 1rem;
+  margin: 16px 0 8px;
+}
+
+.doc-content p { margin-bottom: 10px; font-size: 0.9rem; color: var(--gray-700); }
+.doc-content ul { padding-left: 20px; }
+.doc-content li { margin-bottom: 5px; font-size: 0.88rem; color: var(--gray-700); }
+
+.doc-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  margin: 10px 0;
+}
+
+.doc-content table th {
+  background: var(--blue-800);
+  color: var(--white);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.doc-content table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.doc-content table tr:nth-child(even) td { background: var(--gray-50); }
+
+.formula-box {
+  background: #f0f4ff;
+  border: 1px solid var(--blue-300);
+  border-left: 4px solid var(--blue-500);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.88rem;
+  margin: 10px 0;
+  color: var(--blue-900);
+}
+
+.info-box {
+  background: var(--green-100);
+  border-left: 4px solid var(--green-600);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.87rem;
+  margin: 12px 0;
+  color: #1b5e20;
+}
+
+.warn-box {
+  background: var(--amber-100);
+  border-left: 4px solid var(--amber-600);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.87rem;
+  margin: 12px 0;
+  color: #4e342e;
+}
+
+/* ── Catalogue ────────────────────────────────────────────── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.cat-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow .2s, transform .2s;
+}
+
+.cat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+.cat-card h3 { color: var(--blue-700); font-size: 1rem; margin-bottom: 6px; }
+
+.cat-card .cat-badge {
+  display: inline-block;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.cat-card p { font-size: 0.83rem; color: var(--gray-700); }
+
+.price-table-wrap { overflow-x: auto; margin-top: 20px; }
+.price-table { min-width: 680px; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+.site-footer {
+  background: var(--blue-900);
+  color: rgba(255,255,255,.8);
+  text-align: center;
+  padding: 28px 20px;
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.site-footer a { color: var(--blue-300); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-nav { position: static; display: flex; flex-wrap: wrap; padding: 8px; }
+  .doc-nav a { padding: 6px 12px; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: wrap; }
+  .header-badge { display: none; }
+  .form-grid { grid-template-columns: 1fr; }
+  .results-summary { grid-template-columns: 1fr 1fr; }
+  .nav-tab { padding: 12px 14px; font-size: 0.82rem; }
+  .btn-calculate { padding: 12px 32px; font-size: 0.95rem; }
+}
+
+/* ── Print styles ─────────────────────────────────────────── */
+@media print {
+  .site-header, .site-nav, .calc-btn-row, .btn-print,
+  #calculator .card:not(#resultsPanel) { display: none !important; }
+
+  .site-main { padding: 0; }
+  .tab-panel { display: block !important; }
+  #documentation, #catalogue, #about { display: none !important; }
+
+  .report-table, .spec-table { page-break-inside: auto; }
+  .report-table tr { page-break-inside: avoid; }
+
+  body { background: white; font-size: 11pt; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+
+  .results-summary { grid-template-columns: repeat(4, 1fr); }
+  .res-card { page-break-inside: avoid; }
+
+  @page { margin: 15mm; }
+}

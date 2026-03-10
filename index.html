@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CableSizer Pro — IEC Standard Cable Size Calculator</title>
+  <meta name="description" content="Free IEC-compliant cable size calculator for industrial electrical engineers. Covers LV (230V–1kV), MV (3.3kV–33kV) and HV (66kV–132kV) systems. Provides full calculation documentation and price estimates.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">⚡</div>
+    <div class="header-titles">
+      <h1>CableSizer Pro</h1>
+      <p>IEC Standard Cable Size Calculator for Industrial Electrical Systems</p>
+    </div>
+    <div class="header-badge">
+      <span class="badge">IEC 60364</span>
+      <span class="badge">IEC 60502</span>
+      <span class="badge">IEC 60840</span>
+      <span class="badge">Free Tool</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── Navigation ──────────────────────────────────────────────────────────── -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <button class="nav-tab active" data-tab="tab-calculator">🔧 Calculator</button>
+    <button class="nav-tab" data-tab="tab-documentation">📘 Documentation</button>
+    <button class="nav-tab" data-tab="tab-catalogue">🏭 Cable Catalogue</button>
+    <button class="nav-tab" data-tab="tab-about">ℹ About</button>
+  </div>
+</nav>
+
+<!-- ══ MAIN CONTENT ════════════════════════════════════════════════════════════ -->
+<main class="site-main">
+
+<!-- ╔═══════════════════════════════════════════════════════╗
+     ║  TAB 1 — CALCULATOR                                  ║
+     ╚═══════════════════════════════════════════════════════╝ -->
+<section id="tab-calculator" class="tab-panel active">
+
+  <!-- Error Panel -->
+  <div id="errorPanel" class="error-panel hidden"></div>
+
+  <!-- Step 1: System Configuration -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-num">1</div>
+      <div>
+        <h3>System Configuration</h3>
+        <p>Voltage class, system type and frequency</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="voltageClass">Voltage Class</label>
+          <select id="voltageClass">
+            <option value="LV">LV — Low Voltage (≤ 1 kV)</option>
+            <option value="MV">MV — Medium Voltage (1 kV – 36 kV)</option>
+            <option value="HV">HV — High Voltage (36 kV – 150 kV)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="systemType">System Type</label>
+          <select id="systemType">
+            <option value="3P">Three Phase (3Φ)</option>
+            <option value="1P">Single Phase (1Φ)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="frequency">System Frequency</label>
+          <select id="frequency">
+            <option value="50">50 Hz (IS/IEC)</option>
+            <option value="60">60 Hz (ANSI/NEMA)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- LV voltage options -->
+      <div id="lvOptions" class="form-grid" style="margin-top:16px">
+        <div class="form-group">
+          <label for="systemVoltageLV">System Voltage</label>
+          <select id="systemVoltageLV">
+            <optgroup label="Single Phase">
+              <option value="230">230 V</option>
+              <option value="110">110 V</option>
+              <option value="240">240 V</option>
+            </optgroup>
+            <optgroup label="Three Phase (Line)">
+              <option value="400" selected>400 V (most common)</option>
+              <option value="415">415 V</option>
+              <option value="440">440 V</option>
+              <option value="690">690 V</option>
+              <option value="1000">1000 V</option>
+            </optgroup>
+          </select>
+          <span id="voltageHint" class="voltage-hint"></span>
+        </div>
+      </div>
+
+      <!-- MV/HV voltage options -->
+      <div id="mvHvOptions" class="form-grid hidden" style="margin-top:16px">
+        <div class="form-group">
+          <label for="systemVoltageMV">System Voltage (V)</label>
+          <select id="systemVoltageMV">
+            <optgroup label="Medium Voltage">
+              <option value="3300">3.3 kV</option>
+              <option value="6600">6.6 kV</option>
+              <option value="11000" selected>11 kV</option>
+              <option value="22000">22 kV</option>
+              <option value="33000">33 kV</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- HV voltage options (separate) -->
+      <div id="hvOptions" class="form-grid hidden" style="margin-top:16px">
+        <div class="form-group">
+          <label for="systemVoltageHV">System Voltage (V)</label>
+          <select id="systemVoltageHV">
+            <optgroup label="High Voltage">
+              <option value="66000">66 kV</option>
+              <option value="110000">110 kV</option>
+              <option value="132000" selected>132 kV</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Step 2: Load Parameters -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Load Parameters</h3>
+        <p>Specify load type, power and power factor</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="loadType">Load Type</label>
+          <select id="loadType">
+            <option value="GENERAL">General Load / Distribution</option>
+            <option value="MOTOR">Motor (Induction / Synchronous)</option>
+            <option value="TRANSFORMER">Transformer / Distribution Feeder</option>
+            <option value="LIGHTING">Lighting Circuit</option>
+            <option value="HVAC">HVAC / Chiller</option>
+            <option value="CAPACITOR">Capacitor Bank</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputMode">Input Mode</label>
+          <select id="inputMode">
+            <option value="POWER">Enter Power (kW)</option>
+            <option value="CURRENT">Enter Current (A) directly</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="kwInputRow">
+          <label for="loadKw">Load Power (kW)</label>
+          <input type="number" id="loadKw" value="75" min="0.001" step="0.5">
+          <span class="field-hint">Active power consumed by the load</span>
+        </div>
+
+        <div class="form-group hidden" id="ampInputRow">
+          <label for="loadAmps">Full Load Current (A)</label>
+          <input type="number" id="loadAmps" value="150" min="0.1" step="0.5">
+          <span class="field-hint">Known full-load current (bypasses power calculation)</span>
+        </div>
+
+        <div class="form-group" id="powerInputRow">
+          <label for="powerFactor">Power Factor (cos φ)</label>
+          <input type="number" id="powerFactor" value="0.85" min="0.1" max="1" step="0.01">
+          <span class="field-hint">0.80–0.95 typical for industrial loads</span>
+        </div>
+
+        <div class="form-group hidden" id="capacitorRow">
+          <label for="capacitorKvar">Capacitor Bank Rating (kVAR)</label>
+          <input type="number" id="capacitorKvar" value="100" min="1">
+        </div>
+
+      </div>
+
+      <!-- Motor-specific fields -->
+      <div id="motorFields" class="hidden" style="margin-top:16px">
+        <hr class="section-divider">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="motorEff">Motor Efficiency (%)</label>
+            <input type="number" id="motorEff" value="92" min="50" max="99" step="0.5">
+            <span class="field-hint">IE2: ~88–93%, IE3: ~91–95%</span>
+          </div>
+          <div class="form-group">
+            <label for="startingMode">Starting Method</label>
+            <select id="startingMode">
+              <option value="DOL">DOL (Direct On-Line) — I_start ≈ 6–8× FLC</option>
+              <option value="STARDD">Star-Delta — I_start ≈ 2× FLC</option>
+              <option value="SOFTSTARTER">Soft Starter — I_start ≈ 2–3× FLC</option>
+              <option value="VFD">VFD — I_start ≈ 1× FLC</option>
+            </select>
+            <span class="field-hint">Cable is sized for FLC; protection must allow start.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Installation Details -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Installation Details</h3>
+        <p>Method, conductor, insulation and environmental conditions</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <!-- LV installation method -->
+        <div class="form-group full-width" id="instMethodGroup">
+          <label for="installMethod">Installation Method (IEC 60364-5-52)</label>
+          <select id="installMethod">
+            <option value="A">Method A — In conduit in thermally insulating wall (least current capacity)</option>
+            <option value="B">Method B — In conduit on wall or in masonry</option>
+            <option value="C" selected>Method C — Clipped direct to wall / cable tray ✔ Common</option>
+            <option value="D">Method D — Underground: in duct or direct buried</option>
+            <option value="E">Method E — Multi-core cable in free air</option>
+            <option value="F">Method F — Single-core cables, flat touching, free air (highest current capacity)</option>
+          </select>
+        </div>
+
+        <!-- MV/HV installation method -->
+        <div class="form-group full-width hidden" id="instMethodMvGroup">
+          <label for="installMethodMV">Installation Method (IEC 60502-2)</label>
+          <select id="installMethodMV">
+            <option value="air_trefoil" selected>In air — trefoil formation (standard)</option>
+            <option value="air_flat">In air — flat (touching) formation</option>
+            <option value="buried">Direct buried / in duct underground</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="conductorMaterial">Conductor Material</label>
+          <select id="conductorMaterial">
+            <option value="CU">Copper (Cu) — Higher conductivity, preferred</option>
+            <option value="AL">Aluminium (Al) — Lighter, lower cost, ≥16 mm²</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="insulationType">Insulation Type</label>
+          <select id="insulationType">
+            <option value="XLPE" selected>XLPE — 90 °C, superior performance, recommended</option>
+            <option value="PVC">PVC — 70 °C, basic insulation, LV only</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ambientTemp">Ambient Temperature (°C)</label>
+          <input type="number" id="ambientTemp" value="40" min="0" max="80" step="5">
+          <span class="field-hint">Typical: 30–45 °C air; 20–30 °C ground</span>
+        </div>
+
+        <div class="form-group">
+          <label for="groupCount">Circuits in Parallel Group</label>
+          <input type="number" id="groupCount" value="1" min="1" max="20">
+          <span class="field-hint">Number of cables touching/adjacent on same route</span>
+        </div>
+
+        <div class="form-group">
+          <label for="cableLength">Cable Run Length (m)</label>
+          <input type="number" id="cableLength" value="100" min="1">
+          <span class="field-hint">One-way length of cable route</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Protection Requirements -->
+  <div class="card">
+    <div class="card-header">
+      <div class="step-num">4</div>
+      <div>
+        <h3>Protection Requirements</h3>
+        <p>Voltage drop limit and short-circuit withstand check</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="maxVdPct">Maximum Voltage Drop (%)</label>
+          <input type="number" id="maxVdPct" value="5" min="0.5" max="15" step="0.5">
+          <span class="field-hint">IEC 60364: 4% final circuit, 8% sub-feeder. Motor starting: may be 10–15% momentarily.</span>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <input type="checkbox" id="doScCheck">
+            <label for="doScCheck">Check Short-Circuit Withstand (IEC 60364-4-43)</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div id="scInputFields" class="form-grid hidden" style="margin-top:16px">
+        <div class="form-group">
+          <label for="scCurrentKA">Prospective Short-Circuit Current (kA)</label>
+          <input type="number" id="scCurrentKA" value="25" min="0.1" max="100" step="0.5">
+          <span class="field-hint">From system fault level study or PSCC schedule</span>
+        </div>
+        <div class="form-group">
+          <label for="faultTimeS">Fault Clearance Time (s)</label>
+          <input type="number" id="faultTimeS" value="0.5" min="0.01" max="5" step="0.01">
+          <span class="field-hint">Relay/CB operating time + breaker breaking time</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calculate Button -->
+  <div class="calc-btn-row">
+    <button id="btnCalculate" class="btn-calculate">⚡ Calculate Cable Size</button>
+  </div>
+
+  <!-- ── Results Panel ──────────────────────────────────────────────────────── -->
+  <div id="resultsPanel" class="hidden">
+
+    <div class="results-header">
+      <h2>📊 Calculation Results</h2>
+      <button id="btnPrint" class="btn-print">🖨 Print / Save Report</button>
+    </div>
+
+    <!-- Summary cards -->
+    <div id="resultsSummary" class="results-summary"></div>
+
+    <!-- Detailed report table -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Step-by-Step Calculation Report</h3>
+      </div>
+      <div class="card-body report-scroll">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Parameter</th>
+              <th>Result</th>
+              <th>Formula / Reference</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cable specification -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Cable Specification Summary</h3>
+      </div>
+      <div class="card-body" id="cableSpec"></div>
+    </div>
+
+    <!-- Price guide -->
+    <div class="card">
+      <div class="card-header">
+        <h3>💰 Price Estimate &amp; Manufacturer Guide</h3>
+      </div>
+      <div class="card-body" id="priceGuide"></div>
+    </div>
+
+  </div><!-- /resultsPanel -->
+
+</section><!-- /tab-calculator -->
+
+
+<!-- ╔═══════════════════════════════════════════════════════╗
+     ║  TAB 2 — DOCUMENTATION                               ║
+     ╚═══════════════════════════════════════════════════════╝ -->
+<section id="tab-documentation" class="tab-panel">
+
+  <div class="doc-layout">
+
+    <!-- Sidebar nav -->
+    <nav class="doc-nav">
+      <a href="#doc-overview" class="active">Overview</a>
+      <a href="#doc-parameters">Input Parameters</a>
+      <a href="#doc-method">Calculation Method</a>
+      <a href="#doc-install-methods">Installation Methods</a>
+      <a href="#doc-correction">Correction Factors</a>
+      <a href="#doc-vd">Voltage Drop</a>
+      <a href="#doc-sc">Short-Circuit Withstand</a>
+      <a href="#doc-mv">MV / HV Cables</a>
+      <a href="#doc-standards">IEC Standards</a>
+    </nav>
+
+    <!-- Content -->
+    <div class="doc-content">
+
+      <section id="doc-overview" class="card card-body">
+        <h2>Overview — IEC Cable Sizing Methodology</h2>
+        <p>This tool calculates the minimum conductor cross-section for power cables in industrial electrical installations following the IEC (International Electrotechnical Commission) standards. The calculation ensures that the selected cable:</p>
+        <ul>
+          <li>Carries the full design current without overheating (<strong>thermal check</strong>)</li>
+          <li>Maintains acceptable voltage at the load terminals (<strong>voltage drop check</strong>)</li>
+          <li>Withstands the worst-case fault current for the required clearance time (<strong>short-circuit check</strong>)</li>
+        </ul>
+        <div class="info-box">
+          <strong>Result:</strong> The largest size from the three checks above is selected as the final cable size. This ensures all safety and performance criteria are simultaneously satisfied.
+        </div>
+        <h3>Applicable Voltage Levels</h3>
+        <table>
+          <thead><tr><th>Class</th><th>Voltage Range</th><th>Applicable Standard</th><th>Typical Use</th></tr></thead>
+          <tbody>
+            <tr><td>LV</td><td>≤ 1 kV</td><td>IEC 60364-5-52, IEC 60502-1</td><td>Motors, LDB, panels, general loads</td></tr>
+            <tr><td>MV</td><td>1–36 kV</td><td>IEC 60502-2</td><td>HV switchgear feeders, substations</td></tr>
+            <tr><td>HV</td><td>36–150 kV</td><td>IEC 60840</td><td>Grid interconnections, large substations</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="doc-parameters" class="card card-body">
+        <h2>Input Parameters Explained</h2>
+
+        <h3>System Voltage (V)</h3>
+        <p>The nominal phase-to-phase voltage of the system. The design current is calculated using this value. For single-phase circuits, the phase-to-neutral voltage is used internally.</p>
+
+        <h3>System Type</h3>
+        <p><strong>Three Phase (3Φ):</strong> The standard for industrial power systems. Current formula: <code>Ib = P / (√3 × V × pf × η)</code></p>
+        <p><strong>Single Phase (1Φ):</strong> Used for small loads, lighting, instrumentation. Current formula: <code>Ib = P / (V × pf × η)</code></p>
+
+        <h3>Load Type and Power Factor</h3>
+        <table>
+          <thead><tr><th>Load Type</th><th>Typical Power Factor</th><th>Efficiency</th></tr></thead>
+          <tbody>
+            <tr><td>Motor (IE2)</td><td>0.80 – 0.88</td><td>88 – 93 %</td></tr>
+            <tr><td>Motor (IE3)</td><td>0.86 – 0.92</td><td>91 – 95 %</td></tr>
+            <tr><td>Distribution Transformer</td><td>0.90 – 0.95</td><td>98 – 99.5 %</td></tr>
+            <tr><td>HVAC / Chiller</td><td>0.85 – 0.92</td><td>—</td></tr>
+            <tr><td>Lighting (LED)</td><td>0.90 – 0.99</td><td>—</td></tr>
+            <tr><td>Capacitor Bank</td><td>1.00 (leading)</td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Motor Efficiency</h3>
+        <p>Only applicable when selecting "Motor" as load type. The electrical input power = shaft power / efficiency. Higher efficiency means lower input current for the same mechanical output.</p>
+
+        <h3>Cable Length</h3>
+        <p>One-way length from supply point to load terminal. Used for voltage drop calculation. A longer cable increases resistance and thus voltage drop, sometimes requiring a larger conductor than the thermal check demands.</p>
+      </section>
+
+      <section id="doc-method" class="card card-body">
+        <h2>Calculation Method (IEC 60364-5-52)</h2>
+
+        <h3>Step 1 — Design Current (Ib)</h3>
+        <div class="formula-box">
+Three Phase: I<sub>b</sub> = P / (√3 × V<sub>L</sub> × cos φ × η)
+
+Single Phase: I<sub>b</sub> = P / (V<sub>ph</sub> × cos φ × η)
+
+Where:
+  P   = load power (W)
+  V   = system voltage (V)
+  cosφ = power factor
+  η   = motor efficiency (1.0 for non-motor loads)
+        </div>
+
+        <h3>Step 2 — Correction Factors</h3>
+        <div class="formula-box">
+C<sub>total</sub> = C<sub>a</sub> × C<sub>g</sub>
+
+C<sub>a</sub> = ambient temperature correction factor
+C<sub>g</sub> = grouping / bunching correction factor
+        </div>
+
+        <h3>Step 3 — Required Tabulated Rating</h3>
+        <div class="formula-box">
+I<sub>t</sub> = I<sub>b</sub> / (C<sub>a</sub> × C<sub>g</sub>)
+
+The selected cable's tabulated rating I<sub>z</sub> ≥ I<sub>t</sub>
+        </div>
+
+        <h3>Step 4 — Voltage Drop Check</h3>
+        <div class="formula-box">
+Three Phase: ΔV = √3 × I<sub>b</sub> × L × (R·cosφ + X·sinφ)  [V]
+
+Single Phase: ΔV = 2 × I<sub>b</sub> × L × (R·cosφ + X·sinφ)  [V]
+
+VD% = (ΔV / V<sub>nominal</sub>) × 100
+
+Where R, X are in Ω/km and L is in km.
+        </div>
+
+        <h3>Step 5 — Short-Circuit Check (if required)</h3>
+        <div class="formula-box">
+S<sub>min</sub> = (I<sub>sc</sub> × √t) / k   [mm²]
+
+k values (IEC 60364-4-43):
+  Cu / PVC  (70°C):  k = 115 A·s⁰·⁵/mm²
+  Cu / XLPE (90°C):  k = 143 A·s⁰·⁵/mm²
+  Al / PVC  (70°C):  k = 74  A·s⁰·⁵/mm²
+  Al / XLPE (90°C):  k = 94  A·s⁰·⁵/mm²
+        </div>
+
+        <div class="info-box">
+          <strong>Final size</strong> = maximum of thermal size (Step 3), voltage drop size (Step 4) and SC withstand size (Step 5).
+        </div>
+      </section>
+
+      <section id="doc-install-methods" class="card card-body">
+        <h2>Installation Methods (IEC 60364-5-52)</h2>
+        <table>
+          <thead><tr><th>Method</th><th>Description</th><th>Relative Rating</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong></td><td>Insulated conductors or single-core cables in conduit embedded in thermally insulating wall</td><td>Lowest (~74% of Method C)</td></tr>
+            <tr><td><strong>B</strong></td><td>Multi-core cable or insulated conductors in conduit on wall, in trunking, or in masonry</td><td>~92% of Method C</td></tr>
+            <tr><td><strong>C</strong></td><td>Single-core or multi-core cable clipped direct to wall, ceiling, floor or cable tray (perforated)</td><td>100% (reference)</td></tr>
+            <tr><td><strong>D</strong></td><td>Multi-core cable in ducts buried in ground, or direct buried (with earth cover)</td><td>~87–98% of C (depends on soil)</td></tr>
+            <tr><td><strong>E</strong></td><td>Multi-core cable suspended in free air (no adjacent heat sources)</td><td>~107% of C</td></tr>
+            <tr><td><strong>F</strong></td><td>Single-core cables, flat touching formation, suspended in free air</td><td>~113% of C</td></tr>
+          </tbody>
+        </table>
+        <div class="warn-box">
+          <strong>Important:</strong> For underground cables (Method D), the soil thermal resistivity significantly affects current rating. The default in tables assumes 2.5 K·m/W. For dry sandy soils the rating may be derated by up to 20%.
+        </div>
+      </section>
+
+      <section id="doc-correction" class="card card-body">
+        <h2>Correction Factors</h2>
+
+        <h3>Ambient Temperature Correction (Ca)</h3>
+        <p>Current rating tables are based on 30 °C ambient for PVC cables (70 °C rated) and 30 °C for XLPE (90 °C rated). The factor Ca adjusts for different ambient temperatures:</p>
+        <table>
+          <thead><tr><th>Ambient Temp (°C)</th><th>Ca — PVC (70°C)</th><th>Ca — XLPE (90°C)</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>1.22</td><td>1.15</td></tr>
+            <tr><td>20</td><td>1.12</td><td>1.08</td></tr>
+            <tr><td>30</td><td>1.00</td><td>1.00</td></tr>
+            <tr><td>35</td><td>0.94</td><td>0.96</td></tr>
+            <tr><td>40</td><td>0.87</td><td>0.91</td></tr>
+            <tr><td>45</td><td>0.79</td><td>0.87</td></tr>
+            <tr><td>50</td><td>0.71</td><td>0.82</td></tr>
+            <tr><td>60</td><td>0.50</td><td>0.71</td></tr>
+          </tbody>
+        </table>
+        <p><em>Note: XLPE cables perform much better at elevated temperatures — this is a key advantage in tropical and industrial environments.</em></p>
+
+        <h3>Grouping Correction (Cg)</h3>
+        <p>When multiple cables are installed together, mutual heating reduces each cable's current capacity:</p>
+        <table>
+          <thead><tr><th>Circuits in Group</th><th>Cg Factor</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>1.00</td></tr>
+            <tr><td>2</td><td>0.80</td></tr>
+            <tr><td>3</td><td>0.70</td></tr>
+            <tr><td>4</td><td>0.65</td></tr>
+            <tr><td>5</td><td>0.60</td></tr>
+            <tr><td>6</td><td>0.57</td></tr>
+            <tr><td>9</td><td>0.50</td></tr>
+            <tr><td>10–12</td><td>0.45</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="doc-vd" class="card card-body">
+        <h2>Voltage Drop Criteria</h2>
+        <p>Excessive voltage drop causes motors to draw higher current, reduces equipment efficiency and may cause malfunction. IEC 60364-5-52 recommends:</p>
+        <table>
+          <thead><tr><th>Circuit Type</th><th>IEC Recommendation</th><th>Common Practice</th></tr></thead>
+          <tbody>
+            <tr><td>Lighting circuits</td><td>≤ 3% from origin</td><td>≤ 3%</td></tr>
+            <tr><td>Motor final circuits</td><td>≤ 5% from origin</td><td>≤ 5% running; ≤ 15% starting</td></tr>
+            <tr><td>Sub-mains / feeders</td><td>≤ 8% from origin</td><td>≤ 3–5%</td></tr>
+            <tr><td>MV feeder cables</td><td>As per project spec</td><td>≤ 2–3%</td></tr>
+          </tbody>
+        </table>
+        <div class="info-box">
+          <strong>Good practice:</strong> In an industrial plant, allocate 1–2% for the MV feeder, 2–3% for the LV main busbar to panel, and 2–3% for the final circuit — totalling ≤ 5–8% from the point of supply.
+        </div>
+      </section>
+
+      <section id="doc-sc" class="card card-body">
+        <h2>Short-Circuit Withstand</h2>
+        <p>A cable must survive the thermal energy generated during a fault without damage. The required minimum cross-section is:</p>
+        <div class="formula-box">
+S<sub>min</sub> = (I<sub>sc</sub> × √t) / k
+
+Where:
+  I<sub>sc</sub> = prospective short-circuit current (A)
+  t    = fault clearance time (s) — relay + breaker time
+  k    = conductor withstand constant (A·s⁰·⁵/mm²)
+        </div>
+        <p><strong>Example:</strong> For a 25 kA fault, 0.5 s clearance, Cu/XLPE cable:<br>
+        S_min = (25000 × √0.5) / 143 = (25000 × 0.707) / 143 = <strong>123.5 mm²</strong></p>
+        <div class="warn-box">
+          In practice, fault clearance time includes protection relay operating time AND circuit breaker arc extinction time. For LV systems, MCCBs typically clear in 20–50 ms; for MV systems, protection relays add 100–500 ms.
+        </div>
+      </section>
+
+      <section id="doc-mv" class="card card-body">
+        <h2>MV and HV Cable Selection</h2>
+        <h3>Insulation Level (IEC 60502-2)</h3>
+        <p>MV cables are specified with a Uo/U rating where Uo is the conductor-to-screen voltage and U is the conductor-to-conductor voltage:</p>
+        <table>
+          <thead><tr><th>System Voltage</th><th>Uo/U (Category A, solidly earthed)</th></tr></thead>
+          <tbody>
+            <tr><td>3.3 kV</td><td>1.9/3.3 kV</td></tr>
+            <tr><td>6.6 kV</td><td>3.8/6.6 kV</td></tr>
+            <tr><td>11 kV</td><td>6.35/11 kV</td></tr>
+            <tr><td>22 kV</td><td>12.7/22 kV</td></tr>
+            <tr><td>33 kV</td><td>19.1/33 kV</td></tr>
+            <tr><td>66 kV</td><td>38.1/66 kV</td></tr>
+            <tr><td>132 kV</td><td>76.2/132 kV</td></tr>
+          </tbody>
+        </table>
+        <h3>MV Cable Construction</h3>
+        <ul>
+          <li>Conductor: Copper or aluminium (stranded Class 2, IEC 60228)</li>
+          <li>Conductor screen: Semi-conducting XLPE</li>
+          <li>Insulation: XLPE (cross-linked polyethylene)</li>
+          <li>Insulation screen: Semi-conducting XLPE + metallic screen (copper tape/wire)</li>
+          <li>Armour: Galvanised steel wire / flat steel strip</li>
+          <li>Outer sheath: HDPE or PVC</li>
+        </ul>
+        <div class="info-box">
+          <strong>For HV cables (above 36 kV):</strong> IEC 60840 applies. Detailed engineering studies including insulation co-ordination, charging current, dielectric losses and sheath bonding design are required. Always consult the cable manufacturer's application engineers.
+        </div>
+      </section>
+
+      <section id="doc-standards" class="card card-body">
+        <h2>Applicable IEC Standards</h2>
+        <table>
+          <thead><tr><th>Standard</th><th>Title</th><th>Relevance</th></tr></thead>
+          <tbody>
+            <tr><td>IEC 60364-5-52:2009</td><td>Selection and erection of electrical equipment — Wiring systems</td><td>Current ratings, installation methods, derating factors</td></tr>
+            <tr><td>IEC 60364-4-43:2008</td><td>Protection against overcurrent</td><td>Short-circuit withstand, overload protection</td></tr>
+            <tr><td>IEC 60228:2004</td><td>Conductors of insulated cables</td><td>Conductor classes, resistance values</td></tr>
+            <tr><td>IEC 60502-1:2004</td><td>Power cables — LV (≤1 kV)</td><td>LV cable construction, testing</td></tr>
+            <tr><td>IEC 60502-2:2014</td><td>Power cables — MV (>1 kV – 30 kV)</td><td>MV cable construction, ratings</td></tr>
+            <tr><td>IEC 60840:2020</td><td>Power cables — HV (>30 kV – ≤150 kV)</td><td>HV cable construction, testing</td></tr>
+            <tr><td>IEC 60287-1:2023</td><td>Electric cables — Calculation of current rating</td><td>Detailed thermal rating calculations</td></tr>
+            <tr><td>IS 7098 Part 1</td><td>XLPE insulated cables for working voltages 1.1 kV</td><td>Indian national standard (harmonised with IEC)</td></tr>
+            <tr><td>IS 7098 Part 2</td><td>XLPE insulated cables for 3.3 kV – 33 kV</td><td>Indian MV cable standard</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div><!-- /doc-content -->
+  </div><!-- /doc-layout -->
+</section><!-- /tab-documentation -->
+
+
+<!-- ╔═══════════════════════════════════════════════════════╗
+     ║  TAB 3 — CABLE CATALOGUE                             ║
+     ╚═══════════════════════════════════════════════════════╝ -->
+<section id="tab-catalogue" class="tab-panel">
+
+  <div class="card card-body">
+    <h2 style="color:var(--blue-800);margin-bottom:8px">📦 Cable Manufacturers &amp; Reference Catalogue</h2>
+    <p style="color:var(--gray-700);font-size:0.9rem;margin-bottom:20px">
+      This section lists reputable cable manufacturers and provides indicative pricing for reference. All manufacturer catalogues are freely available from their respective websites.
+      <br><strong>⚠ Prices are indicative (INR, 2024–25) and subject to market fluctuation. Always obtain current quotations before ordering.</strong>
+    </p>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV · India #1</div>
+        <h3>Polycab India Ltd</h3>
+        <p>India's largest cable manufacturer. Wide range of LV (1.1 kV) and MV (up to 33 kV) cables. NABL-accredited testing lab, IS and IEC certified.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">polycab.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV · HV</div>
+        <h3>KEI Industries Ltd</h3>
+        <p>Manufactures cables up to 220 kV (EHV). Supplies to power utilities, railways, oil &amp; gas and industrial sectors.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">kei-ind.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV</div>
+        <h3>Finolex Cables Ltd</h3>
+        <p>Well-established LV and MV cable manufacturer. Popular for industrial wiring and distribution cables across India.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">finolex.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV</div>
+        <h3>Havells India Ltd</h3>
+        <p>Known for LV industrial and residential wiring cables. Strong brand presence with pan-India distribution network.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">havells.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV · HV</div>
+        <h3>Universal Cables Ltd</h3>
+        <p>Manufactures LV, MV and HV cables up to 132 kV. Serves power generation, transmission and industrial sectors.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">universalcables.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">HV · EHV</div>
+        <h3>Sterlite Power</h3>
+        <p>Specialises in EHV cables (66 kV – 400 kV) and overhead transmission conductors. Technology partner for grid-scale projects.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">sterlitepower.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">LV · MV</div>
+        <h3>RR Kabel</h3>
+        <p>Manufactures LV and MV industrial cables. Competitive pricing with good technical support for engineering projects.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">rrkabel.com</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-badge">MV · HV · International</div>
+        <h3>Nexans India</h3>
+        <p>Global cable specialist. Provides MV/HV specialty cables, submarine cables and turnkey cable supply solutions.</p>
+        <p style="margin-top:8px;font-size:0.8rem;color:var(--blue-500)">nexans.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LV Price Reference Table -->
+  <div class="card card-body">
+    <h2 style="color:var(--blue-800);margin-bottom:4px">LV Cable Price Reference</h2>
+    <p style="font-size:0.83rem;color:var(--gray-700);margin-bottom:12px">
+      1.1 kV grade, XLPE insulated, SWA armoured, multi-core — Indicative MRP (₹/metre, incl. GST, 2024–25)
+    </p>
+    <div class="price-table-wrap">
+      <table class="report-table price-table">
+        <thead>
+          <tr>
+            <th>Size (mm²)</th>
+            <th>Cu / XLPE / 3C</th>
+            <th>Cu / XLPE / 4C</th>
+            <th>Cu / PVC / 3C</th>
+            <th>Al / XLPE / 3C</th>
+            <th>Al / XLPE / 4C</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1.5</td><td>₹ 90</td><td>₹ 110</td><td>₹ 70</td><td>—</td><td>—</td></tr>
+          <tr><td>2.5</td><td>₹ 135</td><td>₹ 165</td><td>₹ 110</td><td>—</td><td>—</td></tr>
+          <tr><td>4</td><td>₹ 200</td><td>₹ 245</td><td>₹ 165</td><td>—</td><td>—</td></tr>
+          <tr><td>6</td><td>₹ 285</td><td>₹ 350</td><td>₹ 240</td><td>—</td><td>—</td></tr>
+          <tr><td>10</td><td>₹ 460</td><td>₹ 570</td><td>₹ 385</td><td>—</td><td>—</td></tr>
+          <tr><td>16</td><td>₹ 710</td><td>₹ 880</td><td>₹ 590</td><td>₹ 280</td><td>₹ 345</td></tr>
+          <tr><td>25</td><td>₹ 1,080</td><td>₹ 1,340</td><td>₹ 910</td><td>₹ 430</td><td>₹ 530</td></tr>
+          <tr><td>35</td><td>₹ 1,470</td><td>₹ 1,820</td><td>₹ 1,230</td><td>₹ 590</td><td>₹ 730</td></tr>
+          <tr><td>50</td><td>₹ 2,050</td><td>₹ 2,540</td><td>₹ 1,700</td><td>₹ 820</td><td>₹ 1,015</td></tr>
+          <tr><td>70</td><td>₹ 2,830</td><td>₹ 3,510</td><td>₹ 2,350</td><td>₹ 1,130</td><td>₹ 1,400</td></tr>
+          <tr><td>95</td><td>₹ 3,750</td><td>₹ 4,650</td><td>₹ 3,150</td><td>₹ 1,490</td><td>₹ 1,850</td></tr>
+          <tr><td>120</td><td>₹ 4,730</td><td>₹ 5,870</td><td>₹ 3,980</td><td>₹ 1,880</td><td>₹ 2,330</td></tr>
+          <tr><td>150</td><td>₹ 5,820</td><td>₹ 7,220</td><td>₹ 4,900</td><td>₹ 2,300</td><td>₹ 2,850</td></tr>
+          <tr><td>185</td><td>₹ 7,100</td><td>₹ 8,800</td><td>₹ 5,950</td><td>₹ 2,800</td><td>₹ 3,470</td></tr>
+          <tr><td>240</td><td>₹ 9,200</td><td>₹ 11,400</td><td>₹ 7,700</td><td>₹ 3,620</td><td>₹ 4,490</td></tr>
+          <tr><td>300</td><td>₹ 11,500</td><td>₹ 14,250</td><td>₹ 9,600</td><td>₹ 4,500</td><td>₹ 5,580</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MV Price Reference Table -->
+  <div class="card card-body">
+    <h2 style="color:var(--blue-800);margin-bottom:4px">MV Cable Price Reference</h2>
+    <p style="font-size:0.83rem;color:var(--gray-700);margin-bottom:12px">
+      Copper conductor, XLPE insulation, single-core, SWA armoured — Indicative rate (₹/metre, incl. GST, 2024–25).<br>
+      For 3-phase circuit, multiply by 3.
+    </p>
+    <div class="price-table-wrap">
+      <table class="report-table price-table">
+        <thead>
+          <tr>
+            <th>Size (mm²)</th>
+            <th>11 kV — 1C Cu XLPE</th>
+            <th>33 kV — 1C Cu XLPE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>50</td><td>₹ 950</td><td>₹ 1,330</td></tr>
+          <tr><td>70</td><td>₹ 1,200</td><td>₹ 1,680</td></tr>
+          <tr><td>95</td><td>₹ 1,550</td><td>₹ 2,170</td></tr>
+          <tr><td>120</td><td>₹ 1,900</td><td>₹ 2,660</td></tr>
+          <tr><td>150</td><td>₹ 2,300</td><td>₹ 3,220</td></tr>
+          <tr><td>185</td><td>₹ 2,850</td><td>₹ 3,990</td></tr>
+          <tr><td>240</td><td>₹ 3,650</td><td>₹ 5,110</td></tr>
+          <tr><td>300</td><td>₹ 4,550</td><td>₹ 6,370</td></tr>
+          <tr><td>400</td><td>₹ 5,850</td><td>₹ 8,190</td></tr>
+          <tr><td>500</td><td>₹ 7,350</td><td>₹ 10,290</td></tr>
+          <tr><td>630</td><td>₹ 9,250</td><td>₹ 12,950</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.8rem;color:var(--gray-500);margin-top:10px">
+      HV cables (66 kV / 132 kV) are project-specific items. Contact KEI Industries, Universal Cables or Nexans for project quotations. Typical range: ₹ 20,000 – ₹ 1,00,000 per metre depending on voltage class and conductor size.
+    </p>
+  </div>
+
+</section><!-- /tab-catalogue -->
+
+
+<!-- ╔═══════════════════════════════════════════════════════╗
+     ║  TAB 4 — ABOUT                                       ║
+     ╚═══════════════════════════════════════════════════════╝ -->
+<section id="tab-about" class="tab-panel">
+
+  <div class="card card-body" style="max-width:820px">
+    <h2 style="color:var(--blue-800);margin-bottom:12px">About CableSizer Pro</h2>
+
+    <p><strong>CableSizer Pro</strong> is a free, open-access web tool for electrical engineers, designers and students who need to perform IEC-standard cable sizing calculations for industrial and utility power systems.</p>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">What It Does</h3>
+    <ul style="margin:10px 0;padding-left:20px;line-height:1.9">
+      <li>Calculates design current from load parameters (power, voltage, PF, efficiency)</li>
+      <li>Selects minimum cable size using IEC 60364-5-52 current rating tables</li>
+      <li>Applies ambient temperature and grouping derating factors</li>
+      <li>Checks voltage drop against user-specified limits</li>
+      <li>Performs short-circuit withstand check per IEC 60364-4-43</li>
+      <li>Covers LV (230 V – 1 kV), MV (3.3 kV – 33 kV) and HV (66 kV – 132 kV) systems</li>
+      <li>Provides indicative cable prices from leading Indian manufacturers</li>
+      <li>Generates a printable calculation report with step-by-step methodology</li>
+    </ul>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">Scope and Limitations</h3>
+    <div class="warn-box" style="margin-top:8px">
+      <strong>⚠ Engineering Disclaimer</strong><br>
+      This tool provides preliminary cable sizing for study and design purposes. The results should be verified by a qualified electrical engineer against project-specific conditions including:<br><br>
+      • Actual cable manufacturer data (current ratings may vary by ±5–10%)<br>
+      • Project-specific soil thermal resistivity for underground cables<br>
+      • Applicable national standards and utility/authority requirements<br>
+      • Harmonic content, unbalanced loading and special environmental conditions<br>
+      • Full insulation co-ordination study for MV/HV systems<br><br>
+      The tool does not replace professional engineering judgement or a formal cable schedule.
+    </div>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">Standards Used</h3>
+    <p>Calculations are based on internationally recognised IEC standards. See the <strong>Documentation</strong> tab for a full list of applicable standards.</p>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">Pricing Data</h3>
+    <p>Cable prices are indicative market rates (INR, 2024–25) derived from publicly available catalogues of Polycab India, KEI Industries, Havells and Finolex. These catalogues are freely published by the manufacturers for reference purposes. Actual prices are subject to market conditions, quantity discounts, and regional variations. Always obtain current quotations from authorised dealers before procurement.</p>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">Voltage Levels Supported</h3>
+    <table style="margin-top:8px">
+      <thead><tr><th>Voltage Class</th><th>Nominal Voltages</th><th>Standard</th></tr></thead>
+      <tbody>
+        <tr><td>LV</td><td>110 V, 230 V, 400 V, 415 V, 440 V, 690 V, 1000 V</td><td>IEC 60364-5-52, IEC 60502-1</td></tr>
+        <tr><td>MV</td><td>3.3 kV, 6.6 kV, 11 kV, 22 kV, 33 kV</td><td>IEC 60502-2</td></tr>
+        <tr><td>HV</td><td>66 kV, 110 kV, 132 kV</td><td>IEC 60840</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:20px;color:var(--blue-700)">Open Source &amp; Free</h3>
+    <p>This tool is provided free of charge. The source code is open for review and contributions. No registration, login or subscription is required.</p>
+  </div>
+
+</section><!-- /tab-about -->
+
+</main><!-- /site-main -->
+
+<!-- ── Footer ──────────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <p><strong>CableSizer Pro</strong> — IEC Standard Cable Size Calculator</p>
+  <p>Based on IEC 60364-5-52 · IEC 60502 · IEC 60840 · IEC 60228 · IEC 60287</p>
+  <p style="margin-top:6px;opacity:.7;font-size:0.77rem">
+    Pricing data: Polycab India · KEI Industries · Havells · Finolex (indicative catalogue rates, 2024–25) ·
+    Free to use · No warranty expressed or implied · Always verify with a qualified electrical engineer
+  </p>
+</footer>
+
+<!-- Scripts (must be in order: data before calculator) -->
+<script src="js/cable-data.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>
